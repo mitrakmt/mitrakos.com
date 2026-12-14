@@ -232,7 +232,7 @@ function Resume() {
       company: 'Doubletap Consulting',
       title: 'Founder',
       logo: logoDoubletap,
-      start: '2026',
+      start: '2017',
       end: 'Present',
     },
     {
