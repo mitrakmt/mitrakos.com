@@ -11,6 +11,9 @@ import logoWebdesign from '@/images/logos/webdesignawards.avif'
 import logonomads from '@/images/logos/nomads.png'
 import logoenhl from '@/images/logos/enhl.png'
 import logoOrthodoxChristianity101 from '@/images/logos/oc101.avif'
+import logoDoubletap from '@/images/logos/doubletap.png'
+import shotOpenBenchHockey from '@/images/projects/open-bench-hockey.webp'
+import shotDoubletap from '@/images/projects/doubletap-consulting.webp'
 import shotPrintClubSociety from '@/images/projects/print-club-society.webp'
 import shotVerdacert from '@/images/projects/verdacert.webp'
 import shotHabeo from '@/images/projects/habeo.webp'
@@ -26,6 +29,30 @@ import shotOrthodoxChristianity101 from '@/images/projects/orthodox-christianity
 import shotInitjs from '@/images/projects/initjs.webp'
 
 const projects = [
+  {
+    name: 'Open Bench Hockey',
+    description:
+      'Independent, sourced numbers for US Tier III junior and lower-league European hockey — what a season costs, what imports are paid, and where players go next.',
+    link: {
+      href: 'https://www.openbenchhockey.com',
+      label: 'openbenchhockey.com',
+    },
+    screenshot: shotOpenBenchHockey,
+    logo: null,
+    logoColor:
+      'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300',
+  },
+  {
+    name: 'Doubletap Consulting',
+    description:
+      'A full-funnel marketing agency for the gaming industry — SEO, GEO, paid ads, CRO, and web for studios, esports orgs, and gaming SaaS.',
+    link: {
+      href: 'https://www.doubletap.consulting',
+      label: 'doubletap.consulting',
+    },
+    screenshot: shotDoubletap,
+    logo: logoDoubletap,
+  },
   {
     name: 'Print Club Society',
     description:
@@ -214,7 +241,7 @@ function ArrowIcon(props) {
 function ProjectCard({ project, priority = false }) {
   return (
     <article className="group relative flex flex-col">
-      {/* A miniature browser window: the chrome gives fourteen very different
+      {/* A miniature browser window: the chrome gives sixteen very different
           landing pages one consistent frame, and doubles as the URL label. */}
       <div className="overflow-hidden rounded-2xl bg-white shadow-md shadow-zinc-800/5 ring-1 ring-zinc-900/5 transition duration-300 ease-out group-hover:-translate-y-1 group-hover:shadow-xl group-hover:shadow-zinc-800/10 group-hover:ring-zinc-900/10 dark:bg-zinc-800 dark:ring-white/10 dark:group-hover:ring-white/20">
         <div className="flex items-center gap-2 px-3 py-2.5">

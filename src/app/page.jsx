@@ -24,6 +24,7 @@ import {
 } from '@/components/animations'
 import { TractionSection } from '@/components/stats/TractionSection'
 import logoHigglo from '@/images/logos/higglo_digital.jpg'
+import logoDoubletap from '@/images/logos/doubletap.png'
 import logoLively from '@/images/logos/livelyvideo.png'
 import logoItalic from '@/images/logos/italic.png'
 import logoVerys from '@/images/logos/verys.jpg'
@@ -227,6 +228,13 @@ function Role({ role }) {
 
 function Resume() {
   let resume = [
+    {
+      company: 'Doubletap Consulting',
+      title: 'Founder',
+      logo: logoDoubletap,
+      start: '2026',
+      end: 'Present',
+    },
     {
       company: 'Higglo Digital',
       title: 'Founder & CEO',
