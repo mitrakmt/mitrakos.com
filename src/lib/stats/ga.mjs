@@ -1,5 +1,9 @@
 import { createSign } from 'node:crypto'
 
+// Relative rather than aliased: scripts/refresh-stats.mjs imports this file
+// directly under plain Node, which does not resolve the "@/" alias.
+import { createUpstreamFetch } from './upstream.mjs'
+
 const TOKEN_URL = 'https://oauth2.googleapis.com/token'
 const DATA_API = 'https://analyticsdata.googleapis.com/v1beta'
 const SCOPE = 'https://www.googleapis.com/auth/analytics.readonly'
@@ -36,7 +40,7 @@ function base64url(input) {
     .replace(/=+$/, '')
 }
 
-async function getAccessToken(serviceAccount) {
+async function getAccessToken(serviceAccount, upstreamFetch) {
   const now = Math.floor(Date.now() / 1000)
   const claims = {
     iss: serviceAccount.client_email,
@@ -57,7 +61,7 @@ async function getAccessToken(serviceAccount) {
     .replace(/\//g, '_')
     .replace(/=+$/, '')
 
-  const response = await fetch(TOKEN_URL, {
+  const response = await upstreamFetch('GA token exchange', TOKEN_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({
@@ -68,15 +72,16 @@ async function getAccessToken(serviceAccount) {
 
   if (!response.ok) {
     throw new Error(
-      `GA token exchange failed (${response.status}): ${await response.text()}`,
+      `GA token exchange failed (${response.status}): ${response.body}`,
     )
   }
 
-  return (await response.json()).access_token
+  return JSON.parse(response.body).access_token
 }
 
-async function runReport(propertyId, token, body) {
-  const response = await fetch(
+async function runReport(propertyId, token, upstreamFetch, body) {
+  const response = await upstreamFetch(
+    `GA report for ${propertyId}`,
     `${DATA_API}/properties/${propertyId}:runReport`,
     {
       method: 'POST',
@@ -90,11 +95,11 @@ async function runReport(propertyId, token, body) {
 
   if (!response.ok) {
     throw new Error(
-      `GA report for ${propertyId} failed (${response.status}): ${await response.text()}`,
+      `GA report for ${propertyId} failed (${response.status}): ${response.body}`,
     )
   }
 
-  return response.json()
+  return JSON.parse(response.body)
 }
 
 /**
@@ -112,9 +117,15 @@ export function completeMonths(count = 12, now = new Date()) {
   return months
 }
 
-async function fetchProperty(propertyId, token, months, currentMonth) {
+async function fetchProperty(
+  propertyId,
+  token,
+  months,
+  currentMonth,
+  upstreamFetch,
+) {
   const [lifetime, monthly] = await Promise.all([
-    runReport(propertyId, token, {
+    runReport(propertyId, token, upstreamFetch, {
       dateRanges: [{ startDate: '2015-08-14', endDate: 'today' }],
       metrics: [
         { name: 'totalUsers' },
@@ -122,7 +133,7 @@ async function fetchProperty(propertyId, token, months, currentMonth) {
         { name: 'sessions' },
       ],
     }),
-    runReport(propertyId, token, {
+    runReport(propertyId, token, upstreamFetch, {
       dateRanges: [
         {
           startDate: `${months[0]}-01`,
@@ -185,7 +196,8 @@ export async function fetchStatsFromGa(
   const serviceAccount = getServiceAccount()
   if (!serviceAccount) throw new Error('GA_SERVICE_ACCOUNT_KEY is not set')
 
-  const token = await getAccessToken(serviceAccount)
+  const upstreamFetch = createUpstreamFetch()
+  const token = await getAccessToken(serviceAccount, upstreamFetch)
   // One clock for the window, the month under way, and the timestamp, so a
   // read that straddles midnight on the 1st cannot disagree with itself.
   const now = new Date()
@@ -193,7 +205,9 @@ export async function fetchStatsFromGa(
   const currentMonth = includeMonthToDate ? now.toISOString().slice(0, 7) : null
 
   const results = await Promise.allSettled(
-    propertyIds.map((id) => fetchProperty(id, token, months, currentMonth)),
+    propertyIds.map((id) =>
+      fetchProperty(id, token, months, currentMonth, upstreamFetch),
+    ),
   )
 
   const projects = []

@@ -1,6 +1,7 @@
 // Relative rather than aliased: scripts/refresh-revenue.mjs imports this file
 // directly under plain Node, which does not resolve the "@/" alias.
 import { completeMonths } from './ga.mjs'
+import { createLimiter, createUpstreamFetch } from './upstream.mjs'
 
 const API = 'https://api.stripe.com/v1'
 
@@ -12,6 +13,16 @@ const API_VERSION = '2024-06-20'
 
 /** Stop paginating an account after this many pages of 100 transactions. */
 const MAX_PAGES = 50
+
+/**
+ * At most four requests in flight, across every account. Each account starts
+ * three, and sending them all together lost accounts at random to connect
+ * timeouts and resets, although every key worked on its own.
+ *
+ * Shared by every report in the process rather than made for each, because
+ * Next renders /stats twice at once when it revalidates.
+ */
+const withStripeSlot = createLimiter(4)
 
 /**
  * Balance-transaction reporting categories that represent money the business
@@ -80,37 +91,51 @@ export function getStripeKeys() {
 }
 
 /**
- * Default transport: a direct authenticated GET against the Stripe REST API.
+ * Default transport: a direct authenticated GET against the Stripe REST API,
+ * retried when Stripe is briefly unreachable. One is created per report, which
+ * is what its time budget covers.
  *
  * Injectable via `fetchRevenueFromStripe(..., { request })` so a caller can
  * supply credentials another way — the seed snapshot is generated through the
  * Stripe CLI — without duplicating any of the aggregation below. There is only
  * ever one implementation of what counts as revenue.
  */
-async function httpRequest(key, path, params = {}) {
-  const url = new URL(`${API}${path}`)
-  for (const [name, value] of Object.entries(params)) {
-    url.searchParams.set(name, String(value))
+function createHttpRequest() {
+  const upstreamFetch = createUpstreamFetch({ withSlot: withStripeSlot })
+
+  return async function httpRequest(key, path, params = {}) {
+    const url = new URL(`${API}${path}`)
+    for (const [name, value] of Object.entries(params)) {
+      url.searchParams.set(name, String(value))
+    }
+
+    const response = await upstreamFetch(`Stripe ${path}`, url, {
+      headers: {
+        Authorization: `Bearer ${key}`,
+        'Stripe-Version': API_VERSION,
+      },
+    })
+
+    if (!response.ok) {
+      // Stripe echoes the key prefix in some errors; the body is logged by
+      // callers, so keep it to the message rather than the whole payload.
+      throw new Error(
+        `Stripe ${path} failed (${response.status}): ` +
+          (errorMessageOf(response.body) ?? 'unknown error'),
+      )
+    }
+
+    return JSON.parse(response.body)
   }
+}
 
-  const response = await fetch(url, {
-    headers: {
-      Authorization: `Bearer ${key}`,
-      'Stripe-Version': API_VERSION,
-    },
-  })
-
-  if (!response.ok) {
-    // Stripe echoes the key prefix in some errors; the body is logged by
-    // callers, so keep it to the message rather than the whole payload.
-    const body = await response.json().catch(() => null)
-    throw new Error(
-      `Stripe ${path} failed (${response.status}): ` +
-        (body?.error?.message ?? 'unknown error'),
-    )
+function errorMessageOf(body) {
+  try {
+    return JSON.parse(body)?.error?.message
+  } catch {
+    // A gateway error is a page of HTML rather than Stripe's JSON.
+    return null
   }
-
-  return response.json()
 }
 
 /**
@@ -354,7 +379,7 @@ export async function fetchRevenueFromStripe(
   {
     monthCount = 12,
     includeMonthToDate = false,
-    request = httpRequest,
+    request = createHttpRequest(),
     keys = getStripeKeys(),
   } = {},
 ) {
