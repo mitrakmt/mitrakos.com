@@ -151,6 +151,24 @@ export const trackedProjects = [
     url: 'https://www.hireaiscore.com',
     stripe: { accountId: 'acct_1TuBx9JfgFYJrwum' }
   },
+  // Revenue only for now: with no `propertyId`, neither of these two appears
+  // in the traffic list or counts towards its totals.
+  {
+    id: 'open-bench-hockey',
+    name: 'Open Bench Hockey',
+    description: 'Sourced numbers on junior and lower-league European hockey.',
+    category: 'Product',
+    url: 'https://www.openbenchhockey.com',
+    stripe: { accountId: 'acct_1UmXeTJY79uLeLWj' },
+  },
+  {
+    id: 'sleeprank',
+    name: 'SleepRank',
+    description: 'Hotels rated for sleep, city by city.',
+    category: 'Product',
+    url: 'https://sleeprankings.com',
+    stripe: { accountId: 'acct_1Uqu3jJ96fvpR7DT' },
+  },
 ]
 
 // Externally-measured projects carry no GA property. Deriving the measured set
