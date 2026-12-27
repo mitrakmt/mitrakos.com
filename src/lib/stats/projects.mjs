@@ -213,7 +213,9 @@ export const trackedProjects = [
   },
   {
     id: 'casework',
-    // No `propertyId`: the site uses Plausible, not Google Analytics.
+    // Created 27 December 2026. Visits before that were only in Plausible, and
+    // European visitors are counted only if they accept the cookie notice.
+    propertyId: '571770798',
     name: 'Casework',
     description: 'EU AI Act conformity files for teams shipping hiring AI.',
     category: 'Product',
