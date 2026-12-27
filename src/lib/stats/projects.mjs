@@ -151,16 +151,17 @@ export const trackedProjects = [
     url: 'https://www.hireaiscore.com',
     stripe: { accountId: 'acct_1TuBx9JfgFYJrwum' }
   },
-  // Revenue only for now: with no `propertyId`, neither of these two appears
-  // in the traffic list or counts towards its totals.
   {
     id: 'open-bench-hockey',
+    propertyId: '569531701',
     name: 'Open Bench Hockey',
     description: 'Sourced numbers on junior and lower-league European hockey.',
     category: 'Product',
     url: 'https://www.openbenchhockey.com',
     stripe: { accountId: 'acct_1UmXeTJY79uLeLWj' },
   },
+  // Revenue only for now: with no `propertyId`, it does not appear in the
+  // traffic list or count towards its totals.
   {
     id: 'sleeprank',
     name: 'SleepRank',
