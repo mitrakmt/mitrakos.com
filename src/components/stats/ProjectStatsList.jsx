@@ -55,6 +55,21 @@ function ProjectName({ project, footnote }) {
 }
 
 /**
+ * "Not published" rather than "0", as in the revenue list: having no figure to
+ * show is not a claim that nobody visited.
+ */
+function NotPublished() {
+  return (
+    <span
+      className="text-zinc-400 dark:text-zinc-500"
+      title="No Google Analytics figures are available for this project, so no traffic is published for it."
+    >
+      Not published
+    </span>
+  )
+}
+
+/**
  * "—" rather than a number in the two cases where a figure would mislead: a
  * project that has genuinely gone quiet, and one whose tag broke.
  */
@@ -138,7 +153,11 @@ export function ProjectStatsList({
                   {project.description}
                 </p>
               </th>
-              {project.isExternal ? (
+              {project.isUnpublished ? (
+                <td colSpan={4} className="px-4 py-4 text-left">
+                  <NotPublished />
+                </td>
+              ) : project.isExternal ? (
                 // The GA columns mean specific things — a 12-month trend, a
                 // month's visitors, a lifetime total. None of them are what a
                 // weekly headcount is, so the figure is stated in its own
@@ -206,7 +225,11 @@ export function ProjectStatsList({
               <CategoryBadge category={project.category} />
             </div>
 
-            {project.isExternal ? (
+            {project.isUnpublished ? (
+              <p className="mt-4 border-t border-zinc-100 pt-3 text-sm dark:border-zinc-700/40">
+                <NotPublished />
+              </p>
+            ) : project.isExternal ? (
               <dl className="mt-4 border-t border-zinc-100 pt-3 text-sm dark:border-zinc-700/40">
                 <dt className="text-xs text-zinc-500 dark:text-zinc-400">
                   {project.external.metric} · {project.external.source}

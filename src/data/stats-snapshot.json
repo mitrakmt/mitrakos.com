@@ -258,6 +258,94 @@
         328,
         455
       ]
+    },
+    {
+      "propertyId": "553877558",
+      "lifetime": {
+        "users": 455,
+        "pageViews": 604,
+        "sessions": 549
+      },
+      "monthly": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        93,
+        350
+      ]
+    },
+    {
+      "propertyId": "543848525",
+      "lifetime": {
+        "users": 708,
+        "pageViews": 2761,
+        "sessions": 1066
+      },
+      "monthly": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        1,
+        98,
+        466
+      ]
+    },
+    {
+      "propertyId": "536875818",
+      "lifetime": {
+        "users": 1757,
+        "pageViews": 5302,
+        "sessions": 2086
+      },
+      "monthly": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        100,
+        119,
+        133,
+        145,
+        262,
+        882
+      ]
+    },
+    {
+      "propertyId": "471190974",
+      "lifetime": {
+        "users": 812,
+        "pageViews": 1089,
+        "sessions": 897
+      },
+      "monthly": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     }
   ]
 }

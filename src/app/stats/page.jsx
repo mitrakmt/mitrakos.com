@@ -67,9 +67,9 @@ export default async function Stats() {
         <FadeIn direction="fade-up" delay={0.1}>
           <p className="mt-6 text-base text-zinc-600 dark:text-zinc-400">
             Most portfolios show you the screenshots. This one shows you the
-            traffic and the money. Every project I run is tracked in Google
-            Analytics, and the ones that take payments are read straight from
-            Stripe — the ones that took off, the ones that quietly flatlined,
+            traffic and the money. Every project I run is listed, with traffic
+            from Google Analytics and, for the ones that take payments, revenue
+            straight from Stripe — the ones that took off, the ones that quietly flatlined,
             and exactly what each has earned after fees.
           </p>
         </FadeIn>
@@ -145,11 +145,25 @@ export default async function Stats() {
             {totals.externalProjectCount > 0 && (
               <>
                 {' '}
-                The remaining {totals.externalProjectCount === 1
-                  ? 'one is'
-                  : `${totals.externalProjectCount} are`}{' '}
-                measured elsewhere and listed last, since a figure that is not
-                a lifetime visitor count has no place in that ranking.
+                {totals.externalProjectCount === 1
+                  ? 'One more is'
+                  : `${totals.externalProjectCount} more are`}{' '}
+                measured elsewhere and listed after them, since a figure that
+                is not a lifetime visitor count has no place in that ranking.
+              </>
+            )}
+            {totals.unpublishedProjectCount > 0 && (
+              <>
+                {' '}
+                {totals.unpublishedProjectCount === 1
+                  ? 'The last has'
+                  : `The last ${totals.unpublishedProjectCount} have`}{' '}
+                no Google Analytics figures to show yet, and{' '}
+                {totals.unpublishedProjectCount === 1 ? 'is' : 'are'} marked{' '}
+                <span className="text-zinc-500 dark:text-zinc-500">
+                  not published
+                </span>{' '}
+                rather than zero.
               </>
             )}
           </p>
@@ -289,7 +303,9 @@ export default async function Stats() {
                 with their lifetime totals rather than being quietly dropped,
                 and both are excluded from the monthly figures — a broken tag is
                 a measurement gap, not an audience decline. Affected projects
-                are numbered in the table and explained beneath it.
+                are numbered in the table and explained beneath it. A project
+                marked <em>not published</em> has no Google Analytics figures
+                available to this page, and is counted in no total.
               </dd>
             </div>
             <div className="break-inside-avoid pb-5">

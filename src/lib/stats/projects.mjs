@@ -6,6 +6,10 @@
  * an entry is presentation only, so adding a project here without refreshing
  * the snapshot simply renders it with no numbers rather than breaking the page.
  *
+ * Every entry appears in both lists on /stats, traffic and revenue. One with no
+ * figures to show — no `propertyId`, or a property the service account cannot
+ * read — is listed as "not published" instead of being left out.
+ *
  * To add a project: create/locate its GA4 property, add an entry below, then
  * run `npm run stats:refresh`.
  *
@@ -160,19 +164,74 @@ export const trackedProjects = [
     url: 'https://www.openbenchhockey.com',
     stripe: { accountId: 'acct_1UmXeTJY79uLeLWj' },
   },
-  // Revenue only for now: with no `propertyId`, it does not appear in the
-  // traffic list or count towards its totals.
   {
     id: 'sleeprank',
+    // Lives in its own GA account rather than Mitrakos Projects, so the service
+    // account needs Viewer on it separately.
+    propertyId: '571120489',
     name: 'SleepRank',
     description: 'Hotels rated for sleep, city by city.',
     category: 'Product',
     url: 'https://sleeprankings.com',
     stripe: { accountId: 'acct_1Uqu3jJ96fvpR7DT' },
   },
+  {
+    id: 'doubletap-consulting',
+    // The site reports to two GA properties at once. This is the older one,
+    // with history from September 2026; 569281918 only starts in December.
+    propertyId: '553877558',
+    name: 'Doubletap Consulting',
+    description: 'Full-funnel marketing for the gaming industry.',
+    category: 'Agency',
+    url: 'https://www.doubletap.consulting',
+  },
+  {
+    id: 'cadence-aba',
+    propertyId: '543848525',
+    name: 'Cadence ABA',
+    description: 'Voice-first data collection for ABA therapy.',
+    category: 'Product',
+    url: 'https://www.cadenceaba.com',
+  },
+  {
+    id: 'print-club-society',
+    propertyId: '536875818',
+    name: 'Print Club Society',
+    description: 'A curated directory of the world’s print clubs.',
+    category: 'Product',
+    url: 'https://www.printclubsociety.com',
+  },
+  {
+    id: 'habeo',
+    // In its own GA account, like SleepRank. The `habeo-6728e` property under
+    // Mitrakos Projects is an empty Firebase one, not the site's.
+    propertyId: '537956904',
+    name: 'Habeo',
+    description: 'IT asset management for higher education.',
+    category: 'Product',
+    url: 'https://www.usehabeo.com',
+  },
+  {
+    id: 'casework',
+    // No `propertyId`: the site uses Plausible, not Google Analytics.
+    name: 'Casework',
+    description: 'EU AI Act conformity files for teams shipping hiring AI.',
+    category: 'Product',
+    url: 'https://www.getcasework.com',
+  },
+  {
+    id: 'nomads-ice-hockey',
+    propertyId: '471190974',
+    name: 'Nomads Ice Hockey',
+    description: 'The first ice hockey team in Egypt.',
+    category: 'Community',
+    // The www host no longer resolves; the bare domain redirects to the team's
+    // page on the league site.
+    url: 'https://nomadsicehockey.com',
+  },
 ]
 
-// Externally-measured projects carry no GA property. Deriving the measured set
+// Not every project carries a GA property. Deriving the measured set
 // once is what keeps callers from mapping the whole registry and handing GA an
 // `undefined` property id — which comes back as a failed read and reads as a
 // project that stopped reporting.

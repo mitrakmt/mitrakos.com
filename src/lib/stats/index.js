@@ -126,8 +126,9 @@ export const getStats = cache(async function getStats() {
         latest,
         previous,
         change: gapped ? null : percentChange(latest, previous),
-        // A gapped project is not dormant — it is unmeasured.
-        dormant: !gapped && sum(trailing) === 0,
+        // A gapped project is not dormant — it is unmeasured. Nor is one that
+        // launched this month: it has no complete months yet, not no traffic.
+        dormant: !gapped && sum(trailing) === 0 && !row.monthToDate,
         peak: Math.max(...reliable, 0),
         monthToDate: row.monthToDate ?? 0,
       }
@@ -145,7 +146,15 @@ export const getStats = cache(async function getStats() {
     .map((project) => ({ ...project, isExternal: true }))
     .sort((a, b) => b.external.users - a.external.users)
 
-  const projects = [...measured, ...external]
+  // Everything else in the registry: no GA property, or one that returned no
+  // data. Listed without figures so that every project is on the page, and
+  // absent from every total because there is nothing to add.
+  const listed = new Set([...measured, ...external].map(({ id }) => id))
+  const unpublished = trackedProjects
+    .filter((project) => !listed.has(project.id))
+    .map((project) => ({ ...project, isUnpublished: true }))
+
+  const projects = [...measured, ...external, ...unpublished]
 
   // Site-wide monthly totals: index i is the sum across every project for
   // months[i]. Projects contribute nothing once their tracking gap starts, so
@@ -197,7 +206,8 @@ export const getStats = cache(async function getStats() {
     monthlySeries,
     monthToDate,
     // Everything the page has to disclose, in the order it should be read.
-    footnotes: projects
+    // A note qualifies a figure, so a project without one has nothing to note.
+    footnotes: [...measured, ...external]
       .filter(
         (project) =>
           project.note ||
@@ -230,6 +240,7 @@ export const getStats = cache(async function getStats() {
       projectCount: projects.length,
       gaProjectCount: measured.length,
       externalProjectCount: external.length,
+      unpublishedProjectCount: unpublished.length,
       externalUsers: sum(external.map((p) => p.external.users)),
       measuredProjectCount: measured.filter(
         (project) => !project.dormant && !project.gapped,
