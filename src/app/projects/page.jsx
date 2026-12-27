@@ -14,13 +14,16 @@ import logoOrthodoxChristianity101 from '@/images/logos/oc101.avif'
 import logoDoubletap from '@/images/logos/doubletap.png'
 import shotOpenBenchHockey from '@/images/projects/open-bench-hockey.webp'
 import shotDoubletap from '@/images/projects/doubletap-consulting.webp'
+import shotLandEarly from '@/images/projects/landearly.webp'
+import shotSleepRank from '@/images/projects/sleeprank.webp'
+import shotCadenceAba from '@/images/projects/cadence-aba.webp'
+import shotOutlinkAi from '@/images/projects/outlink-ai.webp'
 import shotPrintClubSociety from '@/images/projects/print-club-society.webp'
 import shotVerdacert from '@/images/projects/verdacert.webp'
 import shotHabeo from '@/images/projects/habeo.webp'
 import shotCasework from '@/images/projects/casework.webp'
 import shotHireaiscore from '@/images/projects/hireaiscore.webp'
 import shotEliteHockeyHq from '@/images/projects/elite-hockey-hq.webp'
-import shotAbaRank from '@/images/projects/aba-rank.webp'
 import shotHigglo from '@/images/projects/higglo-digital.webp'
 import shotWanderlust from '@/images/projects/wanderlust-app.webp'
 import shotWebdesign from '@/images/projects/web-design-awards.webp'
@@ -52,6 +55,46 @@ const projects = [
     },
     screenshot: shotDoubletap,
     logo: logoDoubletap,
+  },
+  {
+    name: 'LandEarly',
+    description:
+      'Finds roles that fit you, tailors your resume and cover letter to each one, and applies for you — by swipe or on autopilot.',
+    link: { href: 'https://www.landearly.com', label: 'landearly.com' },
+    screenshot: shotLandEarly,
+    logo: null,
+    logoColor:
+      'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300',
+  },
+  {
+    name: 'SleepRank',
+    description:
+      'Hotels rated for sleep, city by city — scored on what’s outside the window at night, with the room to ask for. New York comes first.',
+    link: { href: 'https://sleeprankings.com', label: 'sleeprankings.com' },
+    screenshot: shotSleepRank,
+    logo: null,
+    logoColor:
+      'bg-sky-100 text-sky-700 dark:bg-sky-900/30 dark:text-sky-300',
+  },
+  {
+    name: 'Cadence ABA',
+    description:
+      'Voice-first data collection for ABA therapy — run the session out loud, and Cadence records each trial and drafts the note to sign.',
+    link: { href: 'https://www.cadenceaba.com', label: 'cadenceaba.com' },
+    screenshot: shotCadenceAba,
+    logo: null,
+    logoColor:
+      'bg-teal-100 text-teal-700 dark:bg-teal-900/30 dark:text-teal-300',
+  },
+  {
+    name: 'Outlink AI',
+    description:
+      'AI-native link building — finds the sites worth a link, pitches each one from your own inbox, and verifies the link went live.',
+    link: { href: 'https://www.outlinkai.com', label: 'outlinkai.com' },
+    screenshot: shotOutlinkAi,
+    logo: null,
+    logoColor:
+      'bg-violet-100 text-violet-700 dark:bg-violet-900/30 dark:text-violet-300',
   },
   {
     name: 'Print Club Society',
@@ -115,16 +158,6 @@ const projects = [
     logo: null,
     logoColor:
       'bg-cyan-100 text-cyan-700 dark:bg-cyan-900/30 dark:text-cyan-300',
-  },
-  {
-    name: 'ABA Rank',
-    description:
-      'The objective directory for Applied Behavior Analysis providers — ranked on disclosed inputs, never on ad spend.',
-    link: { href: 'https://www.abarank.com', label: 'abarank.com' },
-    screenshot: shotAbaRank,
-    logo: null,
-    logoColor:
-      'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300',
   },
   {
     name: 'Higglo Digital',
@@ -241,7 +274,7 @@ function ArrowIcon(props) {
 function ProjectCard({ project, priority = false }) {
   return (
     <article className="group relative flex flex-col">
-      {/* A miniature browser window: the chrome gives sixteen very different
+      {/* A miniature browser window: the chrome gives nineteen very different
           landing pages one consistent frame, and doubles as the URL label. */}
       <div className="overflow-hidden rounded-2xl bg-white shadow-md shadow-zinc-800/5 ring-1 ring-zinc-900/5 transition duration-300 ease-out group-hover:-translate-y-1 group-hover:shadow-xl group-hover:shadow-zinc-800/10 group-hover:ring-zinc-900/10 dark:bg-zinc-800 dark:ring-white/10 dark:group-hover:ring-white/20">
         <div className="flex items-center gap-2 px-3 py-2.5">
