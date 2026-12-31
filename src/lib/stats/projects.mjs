@@ -104,7 +104,7 @@ export const trackedProjects = [
     id: 'verdacert',
     propertyId: '537261811',
     name: 'Verdacert',
-    description: 'Certified document translation, reviewed by native speakers.',
+    description: 'Certified document translation, signed by a human translator.',
     category: 'Product',
     url: 'https://www.verdacert.com',
     stripe: { accountId: 'acct_1TVvkZJqfe0ICXlq' },
@@ -184,6 +184,14 @@ export const trackedProjects = [
     description: 'Full-funnel marketing for the gaming industry.',
     category: 'Agency',
     url: 'https://www.doubletap.consulting',
+  },
+  {
+    id: 'rafters-marketing',
+    // No GA property yet: the site carries no analytics as of 31 December 2026.
+    name: 'Rafters Marketing',
+    description: 'Full-suite marketing for sports organizations.',
+    category: 'Agency',
+    url: 'https://raftersmarketing.com',
   },
   {
     id: 'cadence-aba',

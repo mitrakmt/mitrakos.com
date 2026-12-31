@@ -8,6 +8,7 @@ import logoOrthodoxChristianity101 from '@/images/logos/oc101.avif'
 import logoDoubletap from '@/images/logos/doubletap.png'
 import shotOpenBenchHockey from '@/images/projects/open-bench-hockey.webp'
 import shotDoubletap from '@/images/projects/doubletap-consulting.webp'
+import shotRafters from '@/images/projects/rafters-marketing.webp'
 import shotLandEarly from '@/images/projects/landearly.webp'
 import shotSleepRank from '@/images/projects/sleeprank.webp'
 import shotCadenceAba from '@/images/projects/cadence-aba.webp'
@@ -33,7 +34,7 @@ export const projects = [
   {
     name: 'Open Bench Hockey',
     description:
-      'Independent, sourced numbers for US Tier III junior and lower-league European hockey — what a season costs, what imports are paid, and where players go next.',
+      'Independent, sourced numbers for US Tier III, Canadian Junior A, and lower-league European hockey — season costs, import pay, and where players go next.',
     link: {
       href: 'https://www.openbenchhockey.com',
       label: 'openbenchhockey.com',
@@ -53,6 +54,17 @@ export const projects = [
     logo: logoDoubletap,
   },
   {
+    name: 'Rafters Marketing',
+    description:
+      'A full-suite marketing agency built only for sports — SEO, AI search, ads, websites, and CRO for clubs, teams, leagues, events, and sports brands.',
+    link: {
+      href: 'https://raftersmarketing.com',
+      label: 'raftersmarketing.com',
+    },
+    screenshot: shotRafters,
+    logo: null,
+  },
+  {
     name: 'LandEarly',
     description:
       'Finds roles that fit you, tailors your resume and cover letter to each one, and applies for you — by swipe or on autopilot.',
@@ -63,7 +75,7 @@ export const projects = [
   {
     name: 'SleepRank',
     description:
-      'Hotels rated for sleep, city by city — scored on what’s outside the window at night, with the room to ask for. New York comes first.',
+      'Hotels rated for sleep — New York’s ranked by how quiet the street is at night, plus what’s outside each hotel in 200+ more US cities.',
     link: { href: 'https://sleeprankings.com', label: 'sleeprankings.com' },
     screenshot: shotSleepRank,
     logo: null,
@@ -87,7 +99,7 @@ export const projects = [
   {
     name: 'Print Club Society',
     description:
-      'A curated directory of the world’s print clubs — riso studios, archival photography, and collectible editions in one library.',
+      'A curated directory of print clubs — art print and snail mail subscriptions by post, and shared printmaking studios to join in person.',
     link: {
       href: 'https://www.printclubsociety.com',
       label: 'printclubsociety.com',
@@ -98,7 +110,7 @@ export const projects = [
   {
     name: 'Verdacert',
     description:
-      'Certified document translation — Arabic, Farsi, Urdu and more, native-speaker reviewed and delivered in 24 hours.',
+      'Certified translation for USCIS, courts, and universities in 100+ languages — signed by a human translator and delivered in 14–48 hours.',
     link: { href: 'https://www.verdacert.com', label: 'verdacert.com' },
     screenshot: shotVerdacert,
     logo: null,
