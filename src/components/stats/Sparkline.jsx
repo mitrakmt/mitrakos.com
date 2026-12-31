@@ -10,7 +10,7 @@ const HEIGHT = 28
  * the size. `vector-effect="non-scaling-stroke"` keeps the stroke even after
  * the non-uniform scale that stretching implies.
  */
-export function Sparkline({ id, data, className, dormant = false }) {
+export function Sparkline({ data, className, dormant = false }) {
   if (!data?.length) return null
 
   const max = Math.max(...data)
@@ -37,51 +37,33 @@ export function Sparkline({ id, data, className, dormant = false }) {
       viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
       preserveAspectRatio="none"
       aria-hidden="true"
-      className={clsx('overflow-visible', className)}
+      className={clsx(
+        'overflow-visible',
+        dormant ? 'text-faint/50' : 'text-signal',
+        className,
+      )}
     >
-      <defs>
-        <linearGradient id={`sparkline-${id}`} x1="0" y1="0" x2="0" y2="1">
-          <stop
-            offset="0%"
-            className={clsx(
-              dormant ? 'text-zinc-400' : 'text-teal-500 dark:text-teal-400',
-            )}
-            stopColor="currentColor"
-            stopOpacity="0.28"
-          />
-          <stop
-            offset="100%"
-            className={clsx(
-              dormant ? 'text-zinc-400' : 'text-teal-500 dark:text-teal-400',
-            )}
-            stopColor="currentColor"
-            stopOpacity="0"
-          />
-        </linearGradient>
-      </defs>
       {/* A flat series has no shape to shade, and the fill under a centred
           line reads as a solid grey bar. */}
-      {max !== min && <path d={area} fill={`url(#sparkline-${id})`} />}
+      {max !== min && <path d={area} fill="currentColor" fillOpacity="0.1" />}
       <path
         d={line}
         fill="none"
+        stroke="currentColor"
         strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
         vectorEffect="non-scaling-stroke"
-        className={clsx(
-          dormant
-            ? 'stroke-zinc-300 dark:stroke-zinc-600'
-            : 'stroke-teal-500 dark:stroke-teal-400',
-        )}
       />
+      {/* The end point is a zero-length stroke: a <circle> would be stretched
+          into an ellipse along with the viewBox. */}
       {!dormant && (
-        <circle
-          cx={lastX}
-          cy={lastY}
-          r="1.75"
+        <path
+          d={`M${lastX},${lastY}h0`}
+          stroke="currentColor"
+          strokeWidth="6"
+          strokeLinecap="round"
           vectorEffect="non-scaling-stroke"
-          className="fill-teal-500 dark:fill-teal-400"
         />
       )}
     </svg>

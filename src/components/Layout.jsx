@@ -1,22 +1,23 @@
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
-import { PageTransition } from '@/components/animations'
+import { getCommands } from '@/lib/commands'
 
-export function Layout({ children }) {
+export async function Layout({ children }) {
+  const commands = await getCommands()
+
   return (
-    <>
-      <div className="fixed inset-0 flex justify-center sm:px-8">
-        <div className="flex w-full max-w-7xl lg:px-8">
-          <div className="w-full bg-white ring-1 ring-zinc-100 dark:bg-zinc-900 dark:ring-zinc-300/20" />
-        </div>
-      </div>
-      <div className="relative flex w-full flex-col">
-        <Header />
-        <main className="flex-auto">
-          <PageTransition>{children}</PageTransition>
-        </main>
-        <Footer />
-      </div>
-    </>
+    <div className="flex w-full min-w-0 flex-col">
+      <a
+        href="#main"
+        className="sr-only z-50 rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-ground focus:not-sr-only focus:fixed focus:left-4 focus:top-3"
+      >
+        Skip to content
+      </a>
+      <Header commands={commands} />
+      <main id="main" className="flex-auto">
+        {children}
+      </main>
+      <Footer />
+    </div>
   )
 }

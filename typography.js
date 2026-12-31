@@ -1,80 +1,36 @@
 module.exports = function typographyStyles({ theme }) {
   return {
-    invert: {
-      css: {
-        '--tw-prose-body': 'var(--tw-prose-invert-body)',
-        '--tw-prose-headings': 'var(--tw-prose-invert-headings)',
-        '--tw-prose-links': 'var(--tw-prose-invert-links)',
-        '--tw-prose-links-hover': 'var(--tw-prose-invert-links-hover)',
-        '--tw-prose-underline': 'var(--tw-prose-invert-underline)',
-        '--tw-prose-underline-hover': 'var(--tw-prose-invert-underline-hover)',
-        '--tw-prose-bold': 'var(--tw-prose-invert-bold)',
-        '--tw-prose-counters': 'var(--tw-prose-invert-counters)',
-        '--tw-prose-bullets': 'var(--tw-prose-invert-bullets)',
-        '--tw-prose-hr': 'var(--tw-prose-invert-hr)',
-        '--tw-prose-quote-borders': 'var(--tw-prose-invert-quote-borders)',
-        '--tw-prose-captions': 'var(--tw-prose-invert-captions)',
-        '--tw-prose-code': 'var(--tw-prose-invert-code)',
-        '--tw-prose-code-bg': 'var(--tw-prose-invert-code-bg)',
-        '--tw-prose-pre-code': 'var(--tw-prose-invert-pre-code)',
-        '--tw-prose-pre-bg': 'var(--tw-prose-invert-pre-bg)',
-        '--tw-prose-pre-border': 'var(--tw-prose-invert-pre-border)',
-        '--tw-prose-th-borders': 'var(--tw-prose-invert-th-borders)',
-        '--tw-prose-td-borders': 'var(--tw-prose-invert-td-borders)',
-      },
-    },
     DEFAULT: {
       css: {
-        '--tw-prose-body': theme('colors.zinc.600'),
-        '--tw-prose-headings': theme('colors.zinc.900'),
-        '--tw-prose-links': theme('colors.teal.500'),
-        '--tw-prose-links-hover': theme('colors.teal.600'),
-        '--tw-prose-underline': theme('colors.teal.500 / 0.2'),
-        '--tw-prose-underline-hover': theme('colors.teal.500'),
-        '--tw-prose-bold': theme('colors.zinc.900'),
-        '--tw-prose-counters': theme('colors.zinc.900'),
-        '--tw-prose-bullets': theme('colors.zinc.900'),
-        '--tw-prose-hr': theme('colors.zinc.100'),
-        '--tw-prose-quote-borders': theme('colors.zinc.200'),
-        '--tw-prose-captions': theme('colors.zinc.400'),
-        '--tw-prose-code': theme('colors.zinc.700'),
-        '--tw-prose-code-bg': theme('colors.zinc.300 / 0.2'),
-        '--tw-prose-pre-code': theme('colors.zinc.100'),
-        '--tw-prose-pre-bg': theme('colors.zinc.900'),
-        '--tw-prose-pre-border': 'transparent',
-        '--tw-prose-th-borders': theme('colors.zinc.200'),
-        '--tw-prose-td-borders': theme('colors.zinc.100'),
-
-        '--tw-prose-invert-body': theme('colors.zinc.400'),
-        '--tw-prose-invert-headings': theme('colors.zinc.200'),
-        '--tw-prose-invert-links': theme('colors.teal.400'),
-        '--tw-prose-invert-links-hover': theme('colors.teal.400'),
-        '--tw-prose-invert-underline': theme('colors.teal.400 / 0.3'),
-        '--tw-prose-invert-underline-hover': theme('colors.teal.400'),
-        '--tw-prose-invert-bold': theme('colors.zinc.200'),
-        '--tw-prose-invert-counters': theme('colors.zinc.200'),
-        '--tw-prose-invert-bullets': theme('colors.zinc.200'),
-        '--tw-prose-invert-hr': theme('colors.zinc.700 / 0.4'),
-        '--tw-prose-invert-quote-borders': theme('colors.zinc.500'),
-        '--tw-prose-invert-captions': theme('colors.zinc.500'),
-        '--tw-prose-invert-code': theme('colors.zinc.300'),
-        '--tw-prose-invert-code-bg': theme('colors.zinc.200 / 0.05'),
-        '--tw-prose-invert-pre-code': theme('colors.zinc.100'),
-        '--tw-prose-invert-pre-bg': 'rgb(0 0 0 / 0.4)',
-        '--tw-prose-invert-pre-border': theme('colors.zinc.200 / 0.1'),
-        '--tw-prose-invert-th-borders': theme('colors.zinc.700'),
-        '--tw-prose-invert-td-borders': theme('colors.zinc.800'),
+        // The tokens change with the theme by themselves, so there is no separate
+        // inverted set to keep in step.
+        '--tw-prose-body': 'rgb(var(--muted))',
+        '--tw-prose-headings': 'rgb(var(--ink))',
+        '--tw-prose-links': 'rgb(var(--signal))',
+        '--tw-prose-links-hover': 'rgb(var(--signal))',
+        '--tw-prose-underline': 'rgb(var(--signal) / 0.3)',
+        '--tw-prose-underline-hover': 'rgb(var(--signal))',
+        '--tw-prose-bold': 'rgb(var(--ink))',
+        '--tw-prose-counters': 'rgb(var(--faint))',
+        '--tw-prose-bullets': 'rgb(var(--faint))',
+        '--tw-prose-hr': 'rgb(var(--line))',
+        '--tw-prose-quote-borders': 'rgb(var(--signal))',
+        '--tw-prose-captions': 'rgb(var(--faint))',
+        '--tw-prose-code': 'rgb(var(--ink))',
+        '--tw-prose-code-bg': 'rgb(var(--raised))',
+        '--tw-prose-th-borders': 'rgb(var(--line))',
+        '--tw-prose-td-borders': 'rgb(var(--line))',
 
         // Base
         color: 'var(--tw-prose-body)',
         lineHeight: theme('lineHeight.7'),
         '> *': {
-          marginTop: theme('spacing.10'),
-          marginBottom: theme('spacing.10'),
+          marginTop: theme('spacing.8'),
+          marginBottom: theme('spacing.8'),
         },
         p: {
-          marginTop: theme('spacing.7'),
-          marginBottom: theme('spacing.7'),
+          marginTop: theme('spacing.5'),
+          marginBottom: theme('spacing.5'),
         },
 
         // Headings
@@ -83,16 +39,17 @@ module.exports = function typographyStyles({ theme }) {
           fontWeight: theme('fontWeight.semibold'),
         },
         h2: {
-          fontSize: theme('fontSize.xl')[0],
-          lineHeight: theme('lineHeight.7'),
-          marginTop: theme('spacing.20'),
+          fontSize: theme('fontSize.2xl')[0],
+          lineHeight: theme('lineHeight.8'),
+          fontStretch: '116%',
+          marginTop: theme('spacing.16'),
           marginBottom: theme('spacing.4'),
         },
         h3: {
-          fontSize: theme('fontSize.base')[0],
+          fontSize: theme('fontSize.lg')[0],
           lineHeight: theme('lineHeight.7'),
-          marginTop: theme('spacing.16'),
-          marginBottom: theme('spacing.4'),
+          marginTop: theme('spacing.10'),
+          marginBottom: theme('spacing.2'),
         },
         ':is(h2, h3) + *': {
           marginTop: 0,
@@ -100,7 +57,7 @@ module.exports = function typographyStyles({ theme }) {
 
         // Images
         img: {
-          borderRadius: theme('borderRadius.3xl'),
+          borderRadius: theme('borderRadius.xl'),
         },
 
         // Inline elements
@@ -128,8 +85,8 @@ module.exports = function typographyStyles({ theme }) {
           fontWeight: theme('fontWeight.semibold'),
           backgroundColor: 'var(--tw-prose-code-bg)',
           borderRadius: theme('borderRadius.lg'),
-          paddingLeft: theme('spacing.1'),
-          paddingRight: theme('spacing.1'),
+          paddingLeft: theme('spacing[1.5]'),
+          paddingRight: theme('spacing[1.5]'),
         },
         'a code': {
           color: 'inherit',
@@ -168,9 +125,9 @@ module.exports = function typographyStyles({ theme }) {
           paddingLeft: theme('spacing.6'),
         },
         li: {
-          marginTop: theme('spacing.6'),
-          marginBottom: theme('spacing.6'),
-          paddingLeft: theme('spacing[3.5]'),
+          marginTop: theme('spacing.3'),
+          marginBottom: theme('spacing.3'),
+          paddingLeft: theme('spacing[1.5]'),
         },
         'li::marker': {
           fontSize: theme('fontSize.sm')[0],
@@ -191,38 +148,12 @@ module.exports = function typographyStyles({ theme }) {
           marginBottom: theme('spacing.3'),
         },
 
-        // Code blocks
-        pre: {
-          color: 'var(--tw-prose-pre-code)',
-          fontSize: theme('fontSize.sm')[0],
-          fontWeight: theme('fontWeight.medium'),
-          backgroundColor: 'var(--tw-prose-pre-bg)',
-          borderRadius: theme('borderRadius.3xl'),
-          padding: theme('spacing.8'),
-          overflowX: 'auto',
-          border: '1px solid',
-          borderColor: 'var(--tw-prose-pre-border)',
-        },
-        'pre code': {
-          display: 'inline',
-          color: 'inherit',
-          fontSize: 'inherit',
-          fontWeight: 'inherit',
-          backgroundColor: 'transparent',
-          borderRadius: 0,
-          padding: 0,
-        },
-
         // Horizontal rules
         hr: {
           marginTop: theme('spacing.20'),
           marginBottom: theme('spacing.20'),
           borderTopWidth: '1px',
           borderColor: 'var(--tw-prose-hr)',
-          '@screen lg': {
-            marginLeft: `calc(${theme('spacing.12')} * -1)`,
-            marginRight: `calc(${theme('spacing.12')} * -1)`,
-          },
         },
 
         // Tables

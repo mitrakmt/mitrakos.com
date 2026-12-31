@@ -29,7 +29,7 @@ export default function ThankYou() {
       {/* Somewhere to go next, rather than a dead end. SimpleLayout spaces its
           children for a page of content; a row of buttons belongs closer to
           the intro it follows, hence the pull-up. */}
-      <div className="-mt-6 flex flex-wrap gap-4 sm:-mt-10">
+      <div className="-mt-4 flex flex-wrap gap-3 sm:-mt-10">
         <Button href="/articles">Read the latest articles</Button>
         <Button href="/" variant="secondary">
           Back to home

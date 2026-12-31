@@ -1,5 +1,6 @@
+/* Code blocks sit on ink in both themes, so these are fixed colours. */
 pre[class*='language-'] {
-  color: theme('colors.zinc.100');
+  color: #dce7f3;
 }
 
 .token.tag,
@@ -8,40 +9,41 @@ pre[class*='language-'] {
 .token.selector .class,
 .token.selector.class,
 .token.function {
-  color: theme('colors.pink.400');
+  color: #8fa8ff;
 }
 
-.token.attr-name,
 .token.keyword,
 .token.rule,
 .token.pseudo-class,
-.token.important {
-  color: theme('colors.zinc.300');
+.token.important,
+.token.module {
+  color: #ff938e;
 }
 
-.token.module {
-  color: theme('colors.pink.400');
+.token.attr-name {
+  color: #e3b765;
 }
 
 .token.attr-value,
 .token.class,
 .token.string,
 .token.property {
-  color: theme('colors.teal.300');
+  color: #6fdccd;
 }
 
 .token.punctuation,
-.token.attr-equals {
-  color: theme('colors.zinc.500');
+.token.attr-equals,
+.token.operator,
+.token.combinator {
+  color: #8ba0ba;
 }
 
 .token.unit,
+.token.number,
 .language-css .token.function {
-  color: theme('colors.sky.200');
+  color: #e3b765;
 }
 
-.token.comment,
-.token.operator,
-.token.combinator {
-  color: theme('colors.zinc.400');
+.token.comment {
+  color: #7f94af;
 }

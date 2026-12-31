@@ -7,7 +7,11 @@ const nextConfig = {
   pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'mdx'],
   experimental: {
     outputFileTracingIncludes: {
-      '/articles/*': ['./src/app/articles/**/*.mdx'],
+      // Every route, not just /articles: getAllArticles() reads these files at
+      // request time, and pages that revalidate (home, /stats, /projects)
+      // otherwise re-render on the server with an empty list of articles.
+      // The fonts are for the social card, which can re-render there too.
+      '/**': ['./src/app/articles/**/*.mdx', './src/lib/fonts/*.ttf'],
     },
   },
 }

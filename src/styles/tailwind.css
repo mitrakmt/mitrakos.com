@@ -3,84 +3,95 @@
 @import './prism.css';
 @import 'tailwindcss/utilities';
 
-@layer utilities {
-  /* Flowing gradient text — used for the highlighted phrase in the hero. */
-  @keyframes gradient-pan {
-    0%,
-    100% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
-    }
+@layer base {
+  :root {
+    --ground: 241 246 250;
+    --surface: 255 255 255;
+    --raised: 226 234 241;
+    --line: 208 219 229;
+    --ink: 11 22 38;
+    --muted: 63 79 99;
+    --faint: 88 105 125;
+    --signal: 0 118 101;
+    --cat-product: 0 139 119;
+    --cat-content: 196 130 37;
+    --cat-agency: 48 74 172;
+    --cat-community: 163 32 74;
   }
 
-  .animate-gradient-text {
-    background-size: 200% auto;
-    animation: gradient-pan 6s ease-in-out infinite;
+  .dark {
+    --ground: 11 22 38;
+    --surface: 17 31 51;
+    --raised: 27 44 69;
+    --line: 38 56 82;
+    --ink: 235 242 249;
+    --muted: 170 187 207;
+    --faint: 130 149 173;
+    --signal: 79 214 198;
+    --cat-product: 43 181 166;
+    --cat-content: 176 122 16;
+    --cat-agency: 82 112 238;
+    --cat-community: 244 96 92;
   }
 
-  /* Per-word hero headline reveal — staggered via the inline --word-index. */
-  @keyframes headline-word-in {
-    from {
-      opacity: 0;
-      transform: translateY(0.5em);
-      filter: blur(12px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-      filter: blur(0);
-    }
+  html {
+    /* Clears the sticky header when a hash link lands. */
+    scroll-padding-top: 6rem;
   }
 
-  .headline-word {
-    display: inline-block;
-    animation: headline-word-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-    animation-delay: calc(var(--word-index, 0) * 0.07s + 0.05s);
+  ::selection {
+    background: rgb(var(--signal) / 0.28);
   }
 
-  /* Gradient words also flow their gradient; both animations run together. */
-  .headline-word.headline-gradient {
-    background-size: 200% auto;
-    animation:
-      headline-word-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both,
-      gradient-pan 6s ease-in-out infinite;
-    animation-delay: calc(var(--word-index, 0) * 0.07s + 0.05s), 0s;
-  }
-
-  /* Slow atmospheric drift for the hero aurora orbs. */
-  @keyframes aurora-drift {
-    0% {
-      transform: translate3d(0, 0, 0) scale(1);
-    }
-    33% {
-      transform: translate3d(3%, -4%, 0) scale(1.08);
-    }
-    66% {
-      transform: translate3d(-3%, 3%, 0) scale(0.96);
-    }
-    100% {
-      transform: translate3d(0, 0, 0) scale(1);
-    }
-  }
-
-  .animate-aurora {
-    animation: aurora-drift 18s ease-in-out infinite;
+  :focus-visible {
+    outline: 2px solid rgb(var(--signal));
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .animate-gradient-text,
-  .animate-aurora,
-  .headline-word,
-  .headline-word.headline-gradient {
-    animation: none !important;
+@layer utilities {
+  /* Archivo's width axis carries hierarchy: wide for headlines and headline
+     figures, normal for reading, narrow where rows of data have to fit. */
+  .type-wide {
+    font-stretch: 116%;
   }
 
-  .headline-word {
-    opacity: 1;
-    transform: none;
-    filter: none;
+  .type-narrow {
+    font-stretch: 88%;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* The theme change is a circle opening from the toggle (see ThemeToggle in
+   src/components/Header.jsx), so the browser's own cross-fade is switched off. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+details > summary {
+  list-style: none;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

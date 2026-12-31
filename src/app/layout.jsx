@@ -1,5 +1,6 @@
 import { Providers } from '@/app/providers'
 import { Layout } from '@/components/Layout'
+import { Archivo } from 'next/font/google'
 import Script from 'next/script'
 
 import {
@@ -13,7 +14,22 @@ import {
 
 import '@/styles/tailwind.css'
 
+// One family. The width axis does the work a second typeface usually would.
+const archivo = Archivo({
+  subsets: ['latin'],
+  axes: ['wdth'],
+  display: 'swap',
+  variable: '--font-sans',
+})
+
 const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
+
+export const viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f1f6fa' },
+    { media: '(prefers-color-scheme: dark)', color: '#0b1626' },
+  ],
+}
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -115,8 +131,12 @@ const websiteSchema = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
-      <body className="flex h-full bg-zinc-50 dark:bg-black">
+    <html
+      lang="en"
+      className={`${archivo.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
+      <body className="flex min-h-full bg-ground font-sans text-base text-ink">
         {gaMeasurementId && (
           <>
             <Script
@@ -146,9 +166,7 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
         <Providers>
-          <div className="flex w-full">
-            <Layout>{children}</Layout>
-          </div>
+          <Layout>{children}</Layout>
         </Providers>
       </body>
     </html>
