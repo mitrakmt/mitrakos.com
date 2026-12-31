@@ -1,18 +1,28 @@
 import Link from 'next/link'
 
-import { ContainerInner, ContainerOuter } from '@/components/Container'
-import { FadeIn } from '@/components/animations'
+import { Container } from '@/components/Container'
+import {
+  GitHubIcon,
+  InstagramIcon,
+  LinkedInIcon,
+  XIcon,
+} from '@/components/SocialIcons'
+import { navItems } from '@/lib/nav'
 
-function NavLink({ href, children }) {
-  return (
-    <Link
-      href={href}
-      className="transition-colors duration-200 hover:text-teal-500 dark:hover:text-teal-400"
-    >
-      {children}
-    </Link>
-  )
-}
+const socials = [
+  { href: 'https://x.com/mike_mitrakos', label: 'X', icon: XIcon },
+  {
+    href: 'https://www.instagram.com/mike_mitrakos/',
+    label: 'Instagram',
+    icon: InstagramIcon,
+  },
+  { href: 'https://github.com/mitrakmt', label: 'GitHub', icon: GitHubIcon },
+  {
+    href: 'https://www.linkedin.com/in/mitrakos/',
+    label: 'LinkedIn',
+    icon: LinkedInIcon,
+  },
+]
 
 const awardsProfileUrl = 'https://www.webdesignawards.io/nominees/mitrakos?ref=badge'
 
@@ -61,24 +71,22 @@ const awards = [
 
 function Awards() {
   return (
-    <div className="mb-10 border-b border-zinc-100 pb-10 dark:border-zinc-700/40">
-      <h2 className="text-center text-xs font-semibold uppercase tracking-widest text-zinc-400 dark:text-zinc-500">
+    <section aria-labelledby="recognition">
+      <h2 id="recognition" className="type-wide text-lg font-semibold text-ink">
         Recognition
       </h2>
-      {/* Wrapped rather than gridded so an odd last badge centres under the
-          pair above it instead of hanging off to the left. */}
       <ul
         role="list"
-        className="mx-auto mt-6 flex max-w-2xl flex-wrap justify-center gap-x-8 gap-y-6"
+        className="mt-6 grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-5"
       >
         {awards.map((award) => (
-          <li key={award.img} className="w-full sm:w-[19.5rem]">
+          <li key={award.img}>
             <a
               href={awardsProfileUrl}
               target="_blank"
               rel="noopener"
               title={award.title}
-              className="group flex items-center gap-3 leading-tight text-zinc-800 no-underline transition-colors duration-200 hover:text-teal-500 dark:text-zinc-200 dark:hover:text-teal-400"
+              className="group flex h-full items-center gap-4 lg:flex-col lg:items-start"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -87,53 +95,65 @@ function Awards() {
                 width={80}
                 height={80}
                 loading="lazy"
-                className="h-16 w-16 flex-none transition-transform duration-200 group-hover:scale-105 sm:h-20 sm:w-20"
+                className="h-16 w-16 flex-none lg:h-20 lg:w-20"
               />
-              <span className="flex flex-col text-xs">
-                <span className="text-zinc-500 dark:text-zinc-400">
-                  {award.issuer}{' '}
-                </span>
-                <strong className="text-[13px] font-semibold">
+              <span className="flex flex-col">
+                <strong className="text-sm font-semibold text-ink transition-colors duration-150 group-hover:text-signal">
                   {award.name}
                 </strong>
-                <span className="text-zinc-400 dark:text-zinc-500">
-                  webdesignawards.io
-                </span>
+                <span className="text-xs text-faint">{award.issuer}</span>
               </span>
             </a>
           </li>
         ))}
       </ul>
-    </div>
+    </section>
   )
 }
 
 export function Footer() {
   return (
-    <footer className="mt-32 flex-none">
-      <ContainerOuter>
-        <div className="border-t border-zinc-100 pb-16 pt-10 dark:border-zinc-700/40">
-          <ContainerInner>
-            <FadeIn direction="fade-up">
-              <Awards />
-              <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
-                <div className="flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm font-medium text-zinc-800 dark:text-zinc-200">
-                  <NavLink href="/about">About</NavLink>
-                  <NavLink href="/articles">Articles</NavLink>
-                  <NavLink href="/projects">Projects</NavLink>
-                  <NavLink href="/stats">Stats</NavLink>
-                  <NavLink href="/technology">Technology</NavLink>
-                  <NavLink href="/initjs">initJS</NavLink>
-                </div>
-                <p className="text-sm text-zinc-400 dark:text-zinc-500">
-                  &copy; {new Date().getFullYear()} Michael Mitrakos. All rights
-                  reserved.
-                </p>
-              </div>
-            </FadeIn>
-          </ContainerInner>
+    <footer className="mt-28 border-t border-line pb-12 pt-14 sm:mt-36">
+      <Container>
+        <Awards />
+        <div className="mt-14 flex flex-col gap-8 border-t border-line pt-8 lg:flex-row lg:items-center lg:justify-between">
+          <nav aria-label="Footer">
+            <ul className="flex flex-wrap gap-x-6 text-sm">
+              {navItems.map(({ href, label }) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    className="inline-flex h-9 items-center text-muted transition-colors duration-150 hover:text-signal"
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+            <ul className="-ml-2 flex">
+              {socials.map(({ href, label, icon: Icon }) => (
+                <li key={href}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="flex h-10 w-10 items-center justify-center rounded-lg text-faint transition-colors duration-150 hover:bg-raised hover:text-ink"
+                  >
+                    <Icon className="h-5 w-5 fill-current" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="text-xs text-faint">
+              &copy; {new Date().getFullYear()} Michael Mitrakos. All rights
+              reserved.
+            </p>
+          </div>
         </div>
-      </ContainerOuter>
+      </Container>
     </footer>
   )
 }

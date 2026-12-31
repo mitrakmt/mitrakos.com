@@ -22,17 +22,30 @@ function Tooltip({ value, caption, className }) {
   return (
     <div
       className={clsx(
-        'pointer-events-none absolute bottom-full z-10 mb-2 scale-95 rounded-lg bg-zinc-900 px-2.5 py-1.5 text-center opacity-0 shadow-lg transition-all duration-150 group-hover:scale-100 group-hover:opacity-100 group-focus:scale-100 group-focus:opacity-100 dark:bg-zinc-100',
+        'pointer-events-none absolute bottom-full z-10 mb-2 rounded-lg bg-ink px-3 py-1.5 text-center opacity-0 shadow-lg shadow-ink/20 transition-opacity duration-100 group-hover:opacity-100 group-focus:opacity-100',
         className ?? 'left-1/2 -translate-x-1/2',
       )}
     >
-      <span className="block text-sm font-semibold whitespace-nowrap text-white tabular-nums dark:text-zinc-900">
+      <span className="block whitespace-nowrap text-sm font-semibold tabular-nums text-ground">
         {value}
       </span>
-      <span className="block text-xs whitespace-nowrap text-zinc-400 dark:text-zinc-500">
+      <span className="block whitespace-nowrap text-xs text-ground/70">
         {caption}
       </span>
     </div>
+  )
+}
+
+/**
+ * The figure standing on a bar's head. Hidden while its tooltip says the same.
+ * On a phone it is wider than its bar, so it grows inward, clear of the edge of
+ * the page and of the month beside it.
+ */
+function BarLabel({ children }) {
+  return (
+    <span className="type-narrow pointer-events-none absolute bottom-full right-0 mb-1.5 whitespace-nowrap text-xs font-semibold sm:left-1/2 sm:right-auto sm:-translate-x-1/2 tabular-nums text-ink transition-opacity duration-100 group-hover:opacity-0 group-focus:opacity-0">
+      {children}
+    </span>
   )
 }
 
@@ -42,7 +55,7 @@ function Tooltip({ value, caption, className }) {
  * drawn like a finished one reads as a collapse.
  */
 export const inProgress =
-  'border-teal-500/60 bg-teal-500/10 dark:border-teal-400/60 dark:bg-teal-400/15'
+  'border-signal/70 bg-signal/10'
 
 /**
  * A monthly series across every tracked project.
@@ -88,46 +101,57 @@ export function TrendChart({
   // Focusable so a tap opens the tooltip too: iOS Safari never applies :hover
   // to a plain div, and with the y axis hidden on a phone the bars were the
   // only thing left — no scale, no figures. Keyboard users get it as well.
-  const column = 'group relative flex h-full flex-1 items-end outline-none'
+  const column =
+    'group relative flex h-full flex-1 items-end justify-center rounded-sm transition-colors duration-100 hover:bg-raised/60 focus:bg-raised/60'
+  // Bars keep to a slim width however wide the page is; the hit area is the
+  // whole column.
+  const bar = 'relative w-full max-w-6 rounded-t'
+  // Only the month everyone looks for first is labelled. The rest are a hover,
+  // a tap or a glance at the axis away.
+  const labelled = series.length - 1
 
   return (
     <div className="mt-8">
       <div className="flex gap-3">
         {/* Y axis */}
-        <div className="relative hidden h-56 w-10 flex-none sm:block">
+        <div className="relative hidden h-64 sm:h-72 w-10 flex-none sm:block">
           {gridlines.slice(0, 4).map((fraction) => (
             <span
               key={fraction}
               style={{ top: `${(1 - fraction) * 100}%` }}
-              className="absolute right-0 -translate-y-1/2 text-xs tabular-nums text-zinc-400 dark:text-zinc-500"
+              className="absolute right-0 -translate-y-1/2 text-xs tabular-nums text-faint"
             >
               {formatAxis(Math.round(max * fraction))}
             </span>
           ))}
-          <span className="absolute right-0 bottom-0 translate-y-1/2 text-xs tabular-nums text-zinc-400 dark:text-zinc-500">
+          <span className="absolute right-0 bottom-0 translate-y-1/2 text-xs tabular-nums text-faint">
             0
           </span>
         </div>
 
         <div className="relative min-w-0 flex-auto">
           {/* Gridlines sit behind the bars. */}
-          <div aria-hidden="true" className="absolute inset-0 h-56">
+          <div aria-hidden="true" className="absolute inset-0 h-64 sm:h-72">
             {gridlines.map((fraction) => (
               <div
                 key={fraction}
                 style={{ top: `${(1 - fraction) * 100}%` }}
-                className="absolute inset-x-0 border-t border-zinc-100 dark:border-zinc-800"
+                className="absolute inset-x-0 border-t border-line/70"
               />
             ))}
           </div>
 
-          <div className="relative flex h-56 items-end gap-1 sm:gap-2">
+          <div className="relative flex h-64 sm:h-72 items-end gap-1 sm:gap-2">
             {series.map((point, index) => (
               <div key={point.month} tabIndex={0} className={column}>
                 <div
                   style={{ height: heightOf(point) }}
-                  className="w-full rounded-t-[3px] bg-gradient-to-t from-teal-500/40 to-teal-500 transition-all duration-200 group-hover:from-teal-500/60 group-hover:to-teal-400 group-focus:from-teal-500/60 group-focus:to-teal-400 dark:from-teal-400/30 dark:to-teal-400 dark:group-hover:to-teal-300 dark:group-focus:to-teal-300"
-                />
+                  className={clsx(bar, 'bg-signal')}
+                >
+                  {index === labelled && (
+                    <BarLabel>{formatAxis(point[valueKey])}</BarLabel>
+                  )}
+                </div>
                 <Tooltip
                   value={formatValue(point[valueKey])}
                   caption={formatMonth(point.month)}
@@ -142,7 +166,8 @@ export function TrendChart({
                   style={{ height: heightOf(monthToDate) }}
                   className={clsx(
                     inProgress,
-                    'relative w-full rounded-t-[3px] border border-b-0 transition-colors duration-200 group-hover:bg-teal-500/20 group-focus:bg-teal-500/20 dark:group-hover:bg-teal-400/25 dark:group-focus:bg-teal-400/25',
+                    bar,
+                    'border border-b-0',
                   )}
                 >
                   {/* Still counting: a live marker riding the top of the bar. */}
@@ -150,8 +175,8 @@ export function TrendChart({
                     aria-hidden="true"
                     className="absolute top-0 left-1/2 flex h-2 w-2 -translate-x-1/2 -translate-y-1/2"
                   >
-                    <span className="absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-60 motion-safe:animate-ping" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-teal-500 ring-2 ring-white dark:bg-teal-400 dark:ring-zinc-900" />
+                    <span className="absolute inline-flex h-full w-full rounded-full bg-signal opacity-60 motion-safe:animate-ping" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-signal ring-2 ring-ground" />
                   </span>
                 </div>
                 <Tooltip
@@ -167,7 +192,7 @@ export function TrendChart({
             {series.map((point, index) => (
               <div
                 key={point.month}
-                className="flex-1 text-center text-xs text-zinc-400 dark:text-zinc-500"
+                className="flex-1 text-center text-xs text-faint"
               >
                 {/* Every other label on narrow screens — 12 never fit. */}
                 <span className={index % 2 === 1 ? 'hidden sm:inline' : ''}>
@@ -176,14 +201,14 @@ export function TrendChart({
               </div>
             ))}
             {monthToDate && (
-              <div className="flex-1 text-center text-xs font-medium text-zinc-600 dark:text-zinc-300">
+              <div className="flex-1 text-center text-xs font-semibold text-ink">
                 {formatMonth(monthToDate.month, { short: true })}
               </div>
             )}
           </div>
 
           {monthToDate && (
-            <p className="mt-4 flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="mt-4 flex items-center gap-2 text-xs text-muted">
               <span
                 aria-hidden="true"
                 className={clsx(
@@ -205,7 +230,7 @@ export function TrendChart({
             (point) =>
               `${formatMonth(point.month)}: ${formatValue(point[valueKey])}`,
           )
-          .join('; ')}
+          .join(';')}
         .
         {monthToDate &&
           ` ${formatMonth(monthToDate.month)} so far, through day ${

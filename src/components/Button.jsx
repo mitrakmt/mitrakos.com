@@ -1,23 +1,16 @@
-'use client'
-
 import Link from 'next/link'
-import { motion } from 'framer-motion'
 import clsx from 'clsx'
-
-import { usePrefersReducedMotion } from '@/components/animations'
 
 const variantStyles = {
   primary:
-    'bg-zinc-800 font-semibold text-zinc-100 hover:bg-zinc-700 active:bg-zinc-800 active:text-zinc-100/70 dark:bg-zinc-700 dark:hover:bg-zinc-600 dark:active:bg-zinc-700 dark:active:text-zinc-100/70',
+    'bg-ink text-ground hover:bg-signal active:bg-signal/85',
   secondary:
-    'bg-zinc-50 font-medium text-zinc-900 hover:bg-zinc-100 active:bg-zinc-100 active:text-zinc-900/60 dark:bg-zinc-800/50 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-50 dark:active:bg-zinc-800/50 dark:active:text-zinc-50/70',
+    'text-ink ring-1 ring-inset ring-line hover:bg-raised/60 hover:ring-faint/60 active:bg-raised',
 }
 
 export function Button({ variant = 'primary', className, ...props }) {
-  const shouldReduceMotion = usePrefersReducedMotion()
-
   className = clsx(
-    'inline-flex items-center gap-2 justify-center rounded-md py-2 px-3 text-sm outline-offset-2 transition-colors active:transition-none',
+    'inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 text-sm font-semibold transition-colors duration-150',
     variantStyles[variant],
     className,
   )
@@ -26,23 +19,9 @@ export function Button({ variant = 'primary', className, ...props }) {
     props.rel = 'noopener noreferrer'
   }
 
-  const motionProps = shouldReduceMotion
-    ? {}
-    : {
-        whileHover: { scale: 1.03 },
-        whileTap: { scale: 0.97 },
-        transition: { type: 'spring', stiffness: 400, damping: 25 },
-      }
-
   if (typeof props.href === 'undefined') {
-    return (
-      <motion.button className={className} {...motionProps} {...props} />
-    )
+    return <button className={className} {...props} />
   }
 
-  return (
-    <motion.span className="inline-flex" {...motionProps}>
-      <Link className={className} {...props} />
-    </motion.span>
-  )
+  return <Link className={className} {...props} />
 }

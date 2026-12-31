@@ -1,29 +1,23 @@
-import { Card } from '@/components/Card'
 import { Section } from '@/components/Section'
 import { SimpleLayout } from '@/components/SimpleLayout'
-import { StaggerContainer, StaggerItem } from '@/components/animations'
 import { pageMetadata } from '@/lib/site'
 
-function ToolsSection({ children, ...props }) {
+function ToolsSection({ title, children }) {
   return (
-    <Section {...props}>
-      <StaggerContainer role="list" className="space-y-16" staggerDelay={0.1}>
+    <Section title={title}>
+      <ul role="list" className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
         {children}
-      </StaggerContainer>
+      </ul>
     </Section>
   )
 }
 
-function Tool({ title, href, children }) {
+function Tool({ title, children }) {
   return (
-    <StaggerItem>
-      <Card as="li" className="transition-transform duration-300 hover:translate-x-1">
-        <Card.Title as="h3" href={href}>
-          {title}
-        </Card.Title>
-        <Card.Description>{children}</Card.Description>
-      </Card>
-    </StaggerItem>
+    <li>
+      <h3 className="text-lg font-semibold text-ink">{title}</h3>
+      <p className="mt-1.5 text-sm text-muted">{children}</p>
+    </li>
   )
 }
 
@@ -40,7 +34,7 @@ export default function Technology() {
       title="Software I use, gadgets I love, and other things I recommend."
       intro="I get asked a lot about the things I use to build software, stay productive, or buy to fool myself into thinking I’m being productive when I’m really just procrastinating. Here’s a big list of all of my favorite stuff."
     >
-      <div className="space-y-20">
+      <div className="space-y-14 sm:space-y-20">
         <ToolsSection title="Workstation">
           <Tool title="MacBook Pro 14&quot;, M5">
             My daily driver for everything from heavy development work to
