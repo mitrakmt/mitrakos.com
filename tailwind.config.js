@@ -1,4 +1,5 @@
 const typographyPlugin = require('@tailwindcss/typography')
+const plugin = require('tailwindcss/plugin')
 
 const typographyStyles = require('./typography')
 
@@ -11,7 +12,17 @@ const token = (name) => `rgb(var(--${name}) / <alpha-value>)`
 module.exports = {
   content: ['./src/**/*.{js,jsx,ts,tsx,mdx}', './mdx-components.jsx'],
   darkMode: 'selector',
-  plugins: [typographyPlugin],
+  plugins: [
+    typographyPlugin,
+    // The scroll-driven scene in src/components/dots/CrowdFlight.jsx. It needs
+    // scripting, motion the visitor hasn't turned down, and room to fly in.
+    plugin(({ addVariant }) =>
+      addVariant(
+        'flight',
+        '@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 32rem)',
+      ),
+    ),
+  ],
   theme: {
     fontSize: {
       xs: ['0.8125rem', { lineHeight: '1.25rem' }],
