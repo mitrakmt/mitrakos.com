@@ -1,7 +1,8 @@
+import { GOLDEN_ANGLE } from '@/components/dots/math'
+
 /** Visitors represented by one dot. */
 export const VISITORS_PER_DOT = 100
 
-const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5))
 const RING_GAP = 5
 // Keeps whole dots inside the canvas; a ring's radius is to their centres.
 const EDGE = 4

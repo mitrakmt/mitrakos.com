@@ -8,7 +8,7 @@ import { DotEngine } from '@/components/dots/engine'
 /** Category order, shared by the canvas colours and the layouts' indexes. */
 export const categories = ['Product', 'Content', 'Agency', 'Community']
 
-function readColors() {
+export function readColors() {
   const styles = getComputedStyle(document.documentElement)
   return categories.map(
     (category) =>

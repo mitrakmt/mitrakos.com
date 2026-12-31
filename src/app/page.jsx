@@ -10,9 +10,11 @@ import {
   XIcon,
 } from '@/components/SocialIcons'
 import { WorkTimeline } from '@/components/WorkTimeline'
+import { CrowdFlight } from '@/components/dots/CrowdFlight'
 import { VisitorField } from '@/components/dots/VisitorField'
 import { TractionSection } from '@/components/stats/TractionSection'
 import { getAllArticles } from '@/lib/articles'
+import { projects as projectList } from '@/lib/projectList'
 import { alternateTypes, homeUrl, siteName, siteTitle } from '@/lib/site'
 import { formatDate } from '@/lib/formatDate'
 import { formatMonth, getStats } from '@/lib/stats'
@@ -143,6 +145,39 @@ async function Hero() {
   )
 }
 
+// How many projects the flight stops at. Each one is most of a screen's scroll.
+const FLIGHT_STOPS = 8
+
+async function Crowds() {
+  const stats = await getStats()
+  const listed = new Map(projectList.map((project) => [project.name, project]))
+
+  const biggest = stats.projects
+    .filter(
+      ({ name, lifetime }) =>
+        lifetime?.users > 0 && listed.get(name)?.screenshot,
+    )
+    .sort((a, b) => b.lifetime.users - a.lifetime.users)
+    .slice(0, FLIGHT_STOPS)
+    .reverse()
+
+  return (
+    <CrowdFlight
+      skipTo={{ id: 'work', label: 'my work history' }}
+      projects={biggest.map((project) => ({
+        id: project.id,
+        name: project.name,
+        description: project.description,
+        category: project.category,
+        users: project.lifetime.users,
+        url: listed.get(project.name).link.href,
+        label: listed.get(project.name).link.label,
+        image: listed.get(project.name).screenshot,
+      }))}
+    />
+  )
+}
+
 function Article({ article }) {
   return (
     <Card as="article">
@@ -205,6 +240,7 @@ export default async function Home() {
       <Hero />
       <PhotoStrip />
       <TractionSection />
+      <Crowds />
       <WorkTimeline />
       <Container className="mt-28 sm:mt-36">
         <div className="grid gap-x-16 gap-y-14 lg:grid-cols-12">
