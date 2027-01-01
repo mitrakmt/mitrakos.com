@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 
 import { Container } from '@/components/Container'
@@ -88,13 +89,11 @@ function Awards() {
               title={award.title}
               className="group flex h-full items-center gap-4 lg:flex-col lg:items-start"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src={award.img}
                 alt={award.alt}
                 width={80}
                 height={80}
-                loading="lazy"
                 className="h-16 w-16 flex-none lg:h-20 lg:w-20"
               />
               <span className="flex flex-col">

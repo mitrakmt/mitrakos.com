@@ -1,11 +1,10 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react'
 import clsx from 'clsx'
 
 import { Container } from '@/components/Container'
@@ -49,14 +48,17 @@ function NavItem({ href, label }) {
   )
 }
 
-function MobileNavItem({ href, label }) {
+function MobileNavItem({ href, label, menuOpen, onNavigate }) {
   let isActive = useIsActive(href)
 
   return (
     <li>
-      <PopoverButton
-        as={Link}
+      <Link
         href={href}
+        // The links sit in the page before the menu is opened; only then are
+        // their pages worth fetching.
+        prefetch={menuOpen ? undefined : false}
+        onClick={onNavigate}
         aria-current={isActive ? 'page' : undefined}
         className={clsx(
           'type-wide flex items-center justify-between py-3 text-xl font-semibold',
@@ -64,35 +66,91 @@ function MobileNavItem({ href, label }) {
         )}
       >
         {label}
-      </PopoverButton>
+      </Link>
     </li>
   )
 }
 
+/**
+ * Written by hand because it is on every page: the same menu from Headless UI
+ * added 33 kB to each of them. The palette still uses it, but loads on demand.
+ */
 function MobileNavigation() {
+  let [open, setOpen] = useState(false)
+  let menuRef = useRef(null)
+  let buttonRef = useRef(null)
+  let panelRef = useRef(null)
+
+  useEffect(() => {
+    if (!open) return
+    panelRef.current.querySelector('a').focus({ preventScroll: true })
+
+    function onPointerDown(event) {
+      if (!menuRef.current.contains(event.target)) setOpen(false)
+    }
+    function onKeyDown(event) {
+      if (event.key !== 'Escape') return
+      setOpen(false)
+      buttonRef.current.focus()
+    }
+
+    document.addEventListener('pointerdown', onPointerDown)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [open])
+
+  // Tabbing past the last link, or back out before the button, closes it.
+  function onBlur(event) {
+    let next = event.relatedTarget
+    if (next && !event.currentTarget.contains(next)) setOpen(false)
+  }
+
   return (
-    <Popover className="lg:hidden">
-      <PopoverButton
-        className={clsx(iconButton, 'group w-10')}
+    <div ref={menuRef} onBlur={onBlur} className="lg:hidden">
+      <button
+        ref={buttonRef}
+        type="button"
+        onClick={() => setOpen(!open)}
+        aria-expanded={open}
+        aria-controls="mobile-menu"
         aria-label="Menu"
+        className={clsx(iconButton, 'w-10')}
       >
-        <MenuIcon className="h-5 w-5 group-data-[open]:hidden" />
-        <CloseIcon className="hidden h-5 w-5 group-data-[open]:block" />
-      </PopoverButton>
-      <PopoverPanel
-        focus
-        transition
-        className="absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-ground px-5 py-6 transition sm:px-8 duration-150 ease-out data-[closed]:-translate-y-2 data-[closed]:opacity-0"
+        {open ? (
+          <CloseIcon className="h-5 w-5" />
+        ) : (
+          <MenuIcon className="h-5 w-5" />
+        )}
+      </button>
+      <div
+        ref={panelRef}
+        id="mobile-menu"
+        className={clsx(
+          'absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-ground px-5 py-6 duration-150 ease-out sm:px-8',
+          // Visibility waits for the fade on the way out, but not on the way in,
+          // when the first link has to be focusable at once.
+          open
+            ? 'transition-[opacity,transform]'
+            : 'invisible -translate-y-2 opacity-0 transition-[opacity,transform,visibility]',
+        )}
       >
         <nav aria-label="Main">
           <ul className="divide-y divide-line">
             {navItems.map((item) => (
-              <MobileNavItem key={item.href} {...item} />
+              <MobileNavItem
+                key={item.href}
+                {...item}
+                menuOpen={open}
+                onNavigate={() => setOpen(false)}
+              />
             ))}
           </ul>
         </nav>
-      </PopoverPanel>
-    </Popover>
+      </div>
+    </div>
   )
 }
 
@@ -157,6 +215,8 @@ export function Header({ commands }) {
 
   useEffect(() => {
     function onKeyDown(event) {
+      // Half of the shortcut is notice enough to have the palette ready.
+      if (event.key === 'Meta' || event.key === 'Control') loadPalette()
       if (event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey)) {
         event.preventDefault()
         setPaletteUsed(true)

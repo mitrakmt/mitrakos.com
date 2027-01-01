@@ -10,7 +10,13 @@
     "stats:refresh": "node scripts/refresh-stats.mjs",
     "revenue:refresh": "node scripts/refresh-revenue.mjs"
   },
-  "browserslist": "defaults, not ie <= 11",
+  "browserslist": [
+    "chrome >= 87",
+    "edge >= 88",
+    "firefox >= 78",
+    "safari >= 14",
+    "ios_saf >= 14"
+  ],
   "dependencies": {
     "@headlessui/react": "^2.1.0",
     "@mapbox/rehype-prism": "^0.9.0",

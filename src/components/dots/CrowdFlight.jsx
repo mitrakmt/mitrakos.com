@@ -60,6 +60,19 @@ export function CrowdFlight({ projects, skipTo }) {
     )
     visibilityObserver.observe(track)
 
+    // The screenshots all sit in the one sticky frame, so the browser would count
+    // every one as near and fetch the lot. The first few come as the section
+    // does, a screen and a half early; the flight calls for the rest as it goes.
+    const approachObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        flight.load(-1)
+        approachObserver.disconnect()
+      },
+      { rootMargin: '150% 0px' },
+    )
+    approachObserver.observe(track)
+
     const themeObserver = new MutationObserver(() =>
       flight.setColors(readColors()),
     )
@@ -72,6 +85,7 @@ export function CrowdFlight({ projects, skipTo }) {
       window.removeEventListener('scroll', onScroll)
       resizeObserver.disconnect()
       visibilityObserver.disconnect()
+      approachObserver.disconnect()
       themeObserver.disconnect()
       flight.release()
     }
@@ -153,13 +167,14 @@ export function CrowdFlight({ projects, skipTo }) {
                 rel="noopener noreferrer"
                 tabIndex={-1}
                 aria-hidden="true"
-                className="block aspect-[8/5] overflow-hidden rounded-xl bg-raised ring-1 ring-line flight:invisible flight:absolute flight:inset-x-0 flight:top-[calc(4rem+(100svh-4rem-var(--caption)-min(100vw-3rem,44rem,(100svh-9rem-var(--caption))*1.6)/1.6)/2)] flight:mx-auto flight:w-[min(100vw-3rem,44rem,(100svh-9rem-var(--caption))*1.6)] flight:will-change-transform"
+                className="group/card block aspect-[8/5] overflow-hidden rounded-xl bg-raised ring-1 ring-line flight:invisible flight:absolute flight:inset-x-0 flight:top-[calc(4rem+(100svh-4rem-var(--caption)-min(100vw-3rem,44rem,(100svh-9rem-var(--caption))*1.6)/1.6)/2)] flight:mx-auto flight:w-[min(100vw-3rem,44rem,(100svh-9rem-var(--caption))*1.6)] flight:will-change-transform"
               >
                 <Image
                   src={project.image}
                   alt=""
-                  sizes="(min-width: 1024px) 44rem, 100vw"
-                  className="h-full w-full object-cover"
+                  sizes="(min-width: 752px) 44rem, calc(100vw - 2.5rem)"
+                  // A lazy image that isn't displayed isn't fetched either.
+                  className="h-full w-full object-cover flight:hidden flight:group-data-[near]/card:block"
                 />
                 <span
                   data-flight="veil"
