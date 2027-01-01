@@ -51,14 +51,15 @@
 }
 
 @layer utilities {
-  /* Archivo's width axis carries hierarchy: wide for headlines and headline
-     figures, normal for reading, narrow where rows of data have to fit. */
+  /* Archivo's width carries hierarchy: wide for headlines and headline figures
+     (semibold only), normal for reading, narrow where rows of data have to fit.
+     Each width is its own file: see src/app/layout.jsx. */
   .type-wide {
-    font-stretch: 116%;
+    font-family: var(--font-wide), ui-sans-serif, system-ui, sans-serif;
   }
 
   .type-narrow {
-    font-stretch: 88%;
+    font-family: var(--font-narrow), ui-sans-serif, system-ui, sans-serif;
   }
 
   .no-scrollbar {

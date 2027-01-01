@@ -41,7 +41,7 @@ module.exports = function typographyStyles({ theme }) {
         h2: {
           fontSize: theme('fontSize.2xl')[0],
           lineHeight: theme('lineHeight.8'),
-          fontStretch: '116%',
+          fontFamily: 'var(--font-wide), ui-sans-serif, system-ui, sans-serif',
           marginTop: theme('spacing.16'),
           marginBottom: theme('spacing.4'),
         },

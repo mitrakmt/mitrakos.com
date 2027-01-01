@@ -1,6 +1,6 @@
 import { Providers } from '@/app/providers'
 import { Layout } from '@/components/Layout'
-import { Archivo } from 'next/font/google'
+import localFont from 'next/font/local'
 import Script from 'next/script'
 
 import {
@@ -14,12 +14,30 @@ import {
 
 import '@/styles/tailwind.css'
 
-// One family. The width axis does the work a second typeface usually would.
-const archivo = Archivo({
-  subsets: ['latin'],
-  axes: ['wdth'],
+// One family, Archivo, at three widths. The widths do the work a second typeface
+// usually would. Google serves every weight and width as one 90 kB file; these
+// are cut from it (fontTools' instancer) to what the site sets. As separate
+// files each also gets a fallback sized to its own width, so headlines don't
+// rewrap when the webfont arrives.
+const sans = localFont({
+  src: '../lib/fonts/Archivo-Sans.woff2',
+  weight: '400 800',
   display: 'swap',
   variable: '--font-sans',
+})
+const wide = localFont({
+  src: '../lib/fonts/Archivo-Wide.woff2',
+  weight: '600',
+  display: 'swap',
+  variable: '--font-wide',
+})
+// Chart labels and dates, so it can wait its turn.
+const narrow = localFont({
+  src: '../lib/fonts/Archivo-Narrow.woff2',
+  weight: '400 600',
+  display: 'swap',
+  variable: '--font-narrow',
+  preload: false,
 })
 
 const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
@@ -133,29 +151,32 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${archivo.variable} h-full antialiased`}
+      className={`${sans.variable} ${wide.variable} ${narrow.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="flex min-h-full bg-ground font-sans text-base text-ink">
         {gaMeasurementId && (
-          <>
-            <Script
-              strategy="afterInteractive"
-              src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
-            />
-            <Script
-              id="google-analytics"
-              strategy="afterInteractive"
-              dangerouslySetInnerHTML={{
-                __html: `
-                  window.dataLayer = window.dataLayer || [];
-                  function gtag(){dataLayer.push(arguments);}
-                  gtag('js', new Date());
-                  gtag('config', '${gaMeasurementId}');
-                `,
-              }}
-            />
-          </>
+          // Passing gtag.js to <Script src> would also preload it, putting 180 kB
+          // of analytics in line ahead of the fonts and the app. The page view is
+          // queued straight away; the library that sends it follows once idle.
+          <Script
+            id="google-analytics"
+            strategy="afterInteractive"
+            dangerouslySetInnerHTML={{
+              __html: `
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', '${gaMeasurementId}');
+                (window.requestIdleCallback || setTimeout)(function () {
+                  var script = document.createElement('script');
+                  script.async = true;
+                  script.src = 'https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}';
+                  document.head.appendChild(script);
+                }, window.requestIdleCallback ? { timeout: 2000 } : 200);
+              `,
+            }}
+          />
         )}
         <script
           type="application/ld+json"

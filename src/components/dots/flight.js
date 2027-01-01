@@ -6,6 +6,8 @@ const GAP = 2.1 // between one project and the next
 const FAR = 1 + GAP * 3 // where a card emerges from the haze
 const NEAR = 0.14 // where a dot has passed the lens
 const SPRITE_SIZES = [4, 8, 16, 32, 64]
+// Cards come out of the haze three stops away; one more is time to download.
+const LOAD_AHEAD = 4
 
 const clamp = (value, low = 0, high = 1) => Math.min(high, Math.max(low, value))
 const haze = (distance) =>
@@ -131,6 +133,13 @@ export class Flight {
     }
   }
 
+  /** Lets the screenshots load up to a few stops past the one given. */
+  load(stop) {
+    this.cards.forEach((card, index) => {
+      if (index <= stop + LOAD_AHEAD) card.dataset.near = ''
+    })
+  }
+
   /** How far through the section the page is, in projects. -1 is the approach. */
   progress() {
     const travel = this.track.offsetHeight - this.height
@@ -198,6 +207,7 @@ export class Flight {
       shift: before < 0 ? -this.width * 0.12 * (1 - eased) : 0,
     }
 
+    this.load(stop)
     const shown = this.placeCards(eye)
     this.drawDots(eye, shown)
     this.setText(stop)

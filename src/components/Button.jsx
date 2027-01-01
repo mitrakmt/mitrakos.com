@@ -23,5 +23,10 @@ export function Button({ variant = 'primary', className, ...props }) {
     return <button className={className} {...props} />
   }
 
+  // A file, not a page: <Link> would download it in advance as if it were one.
+  if (/\.\w+$/.test(props.href)) {
+    return <a className={className} {...props} />
+  }
+
   return <Link className={className} {...props} />
 }

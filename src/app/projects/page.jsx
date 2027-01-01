@@ -9,7 +9,7 @@ import { formatNumber, getStats } from '@/lib/stats'
 import { projects } from '@/lib/projectList'
 import { pageMetadata } from '@/lib/site'
 
-function ProjectCard({ project, stats, priority = false }) {
+function ProjectCard({ project, stats, index }) {
   const visitors = stats?.lifetime?.users
 
   return (
@@ -20,8 +20,12 @@ function ProjectCard({ project, stats, priority = false }) {
             src={project.screenshot}
             alt={`Landing page of ${project.name}`}
             placeholder="blur"
-            priority={priority}
-            sizes="(min-width: 1024px) 24rem, (min-width: 640px) 50vw, 100vw"
+            // The first row is above the fold on desktop, so none of it waits for
+            // scrolling. Only the first card is on a phone's first screen, where
+            // preloading all three would hold up the one that shows.
+            priority={index === 0}
+            loading={index === 1 || index === 2 ? 'eager' : undefined}
+            sizes="(min-width: 1024px) 24rem, (min-width: 640px) 50vw, calc(100vw - 2.5rem)"
             className="h-full w-full object-cover object-top"
           />
         ) : (
@@ -30,8 +34,8 @@ function ProjectCard({ project, stats, priority = false }) {
               <Image
                 src={project.logo}
                 alt=""
+                sizes="5rem"
                 className="h-20 w-20 rounded-full object-cover"
-                unoptimized
               />
             ) : null}
           </div>
@@ -100,13 +104,11 @@ export default async function Projects() {
           return {
             id: project.name,
             category: projectStats?.category,
-            // The first row is above the fold on desktop — eager-load it so the
-            // screenshot is the LCP element rather than a blur placeholder.
             card: (
               <ProjectCard
                 project={project}
                 stats={projectStats}
-                priority={index < 3}
+                index={index}
               />
             ),
           }
